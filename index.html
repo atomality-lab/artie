@@ -1,42 +1,306 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6f1e7"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="description" content="Dein kleiner Ideengenerator zum Zeichnen."><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" href="icons/icon-192.png"><title>Zeichenfunke</title>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6f1e7"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="description" content="Dein kleiner Ideengenerator zum Zeichnen."><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" href="icons/icon-192.png"><title>Artie</title>
 <style>
 :root{color-scheme:light;--bg:#f6f1e7;--paper:#fffdf7;--ink:#283b35;--muted:#58665d;--line:#deddd1;--accent:#315f50;--warm:#f1d6b7;--pink:#efdfda;--shadow:0 12px 35px #4439230c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}button,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;min-height:44px}button:focus-visible,select:focus-visible{outline:3px solid #ad6d43;outline-offset:3px}button:disabled{opacity:.45;cursor:default}main{max-width:760px;margin:auto;padding:calc(22px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.brand img{width:53px;height:53px;border-radius:16px}.brand h1{font-family:Georgia,serif;font-size:clamp(25px,6vw,35px);letter-spacing:-1.3px;line-height:1;margin:0 0 5px}.brand p{margin:0;font-size:12px;color:var(--muted)}.version{font-size:11px;color:var(--muted);white-space:nowrap}nav{display:flex;background:#eae7dc;border-radius:15px;padding:4px;gap:4px;margin-bottom:20px}nav button{flex:1;background:transparent;border:0;border-radius:11px;font-size:14px;font-weight:650}nav button[aria-selected=true]{background:var(--paper);box-shadow:0 2px 6px #302f2510;color:var(--accent)}.panel[hidden]{display:none}.intro{margin:0 0 16px;color:var(--muted);font-size:14px}.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}.filters label{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;font-weight:750;color:var(--muted)}select{display:block;width:100%;margin-top:5px;border:1px solid var(--line);border-radius:11px;background:var(--paper);padding:11px 6px;font-size:14px;min-height:46px}.mission{background:var(--paper);border:1px solid var(--line);border-radius:23px;box-shadow:var(--shadow);overflow:hidden}.mission-top{padding:17px 19px;background:#dce7dc;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:750}.mission-top span:last-child{text-transform:none;letter-spacing:0;font-weight:500}.piece{padding:18px 19px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;justify-content:space-between}.piece:last-child{border:0}.piece .copy{min-width:0}.eyebrow{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.8px;color:var(--muted);margin:0 0 5px}.piece h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(25px,6vw,36px);line-height:1.15;letter-spacing:-.7px;margin:0;overflow-wrap:anywhere}.piece h3{font-size:19px;line-height:1.3;margin:0;font-weight:650}.piece p.hint{font-size:13px;color:var(--muted);margin:6px 0 0}.reroll{border:1px solid var(--line);background:var(--bg);border-radius:50%;width:46px;min-width:46px;height:46px;font-size:22px;line-height:1}.primary{background:var(--accent);color:white;border:0;border-radius:14px;font-weight:700;width:100%;padding:14px 16px;margin-top:14px;min-height:52px;font-size:16px}.primary:hover{background:#244a3e}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.secondary{border:1px solid var(--line);border-radius:13px;background:var(--paper);padding:10px 12px;font-weight:650;font-size:14px}.secondary[aria-pressed=true]{background:var(--pink);border-color:#d6b8ad}.note{font-size:12px;color:var(--muted);text-align:center;margin:15px 0}.status{font-size:12px;color:var(--muted);min-height:19px;text-align:center;margin:7px 0}.section-title{font:normal 27px Georgia,serif;margin:12px 0}.routine-card,.saved-card{border:1px solid var(--line);background:var(--paper);border-radius:17px;padding:16px;margin-bottom:11px}.routine-card h3,.saved-card h3{margin:0 0 5px;font-size:17px}.routine-card p,.saved-card p{margin:0;color:var(--muted);font-size:14px}.routine-card label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}.routine-card input{width:21px;height:21px;accent-color:var(--accent);flex-shrink:0;margin:3px 0}.routine-card:has(input:checked){background:#e5eee4}.minutes{font-size:11px;font-weight:800;color:var(--accent);letter-spacing:1px;text-transform:uppercase}.routine-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.track{height:8px;background:#e1e0d4;border-radius:9px;overflow:hidden;margin-bottom:16px}.track div{height:100%;background:#608675;transition:width .2s}.saved-card .actions{grid-template-columns:1fr auto}.empty{padding:28px 20px;text-align:center;color:var(--muted);border:1px dashed #c9cbbd;border-radius:16px}.foot{margin-top:24px;padding-top:13px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}.foot button{background:none;border:0;padding:0;text-decoration:underline;font-size:11px;min-height:32px;text-align:right}.dialog{border:1px solid var(--line);border-radius:18px;background:var(--paper);color:var(--ink);width:min(90vw,450px);padding:22px}.dialog::backdrop{background:#162c25a0}.dialog h2{margin-top:0;font-family:Georgia,serif}.dialog p{font-size:14px}.dialog .primary{margin-top:4px}.tag{display:inline-block;background:var(--warm);padding:3px 8px;border-radius:20px;font-size:11px;font-weight:650;margin-bottom:6px}.saved-card small{color:var(--muted)}@media(min-width:650px){main{padding-left:34px;padding-right:34px}.piece{padding:22px 24px}.mission-top{padding-left:24px;padding-right:24px}.filters{gap:14px}}@media(max-width:350px){.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:span 2}.version{display:none}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+ 
+.filters .pair{display:grid;grid-template-columns:minmax(0,1fr) 44px}.filters .pair select{margin:0}.filters .pair{margin-top:5px}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:740px){.filters{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.dark{color-scheme:dark;--bg:#182521;--paper:#23342f;--ink:#fff7e7;--muted:#c0cec4;--accent:#a9d8bd;--line:#45594f;--pink:#593f39;--warm:#574635}
+.dark nav,.dark .mission-top,.dark .routine-card:has(input:checked){background:#344a41}
+.dark .primary{color:#152820}.dark .primary:hover{background:#bbe7ce}
+.tools,.row,.pair{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tools{margin:0 0 14px;justify-content:space-between}
+.tools button,.row button,.pin{border:1px solid var(--line);border-radius:14px;background:var(--paper);font-weight:600;font-size:14px;padding:6px 11px}
+.tools button:first-child,.pin[aria-pressed=true]{background:var(--warm)}
+.pair{flex-wrap:nowrap}.pin{min-width:44px;font-size:17px}
+.copy,.row,.dialog{overflow-wrap:anywhere}
+.dialog{width:min(94vw,600px);max-width:94vw;max-height:88dvh;overflow:auto;color:var(--ink);background:var(--paper)}
+.row{padding:10px 0;border-bottom:1px solid var(--line)}
+.row span{flex:1;min-width:90px}
+.dialog input:not([type=file]){width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;color:inherit;background:var(--bg)}
+[hidden]{display:none!important}.dialog label{display:block;margin:10px 0;font-weight:600}
+.dialog h2{margin:0;font:28px Georgia,serif}
+.bar{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--paper);padding:6px 0;z-index:1}
+#message{font-size:14px;height:auto}
+@media(max-width:480px){.pair{flex-direction:column}.tools button{padding:5px 8px;font-size:13px}.piece{padding:14px}.row button{padding:6px}}
+@media(max-width:550px){.filters label:nth-child(2),.filters label:nth-child(3){grid-column:span 2}.filters label:nth-child(4){grid-column:2;grid-row:1}.filters label:first-child{grid-column:1;grid-row:1}.filters .pair{display:flex}.filters .pair select{flex:1}}
 </style></head><body><main>
-<header><div class="brand"><img src="icons/icon-192.png" alt=""><div><h1>Zeichenfunke</h1><p>Ein kleiner Funke. Eine neue Idee.</p></div></div><span class="version">v0.1.0</span></header>
+<header><div class="brand"><img src="icons/icon-192.png" alt=""><div><h1>Artie</h1><p>Ein kleiner Funke. Eine neue Idee.</p></div></div><span class="version">v0.2.0</span></header>
 <nav aria-label="Bereiche" role="tablist"><button id="tab-mission" role="tab" aria-controls="mission" aria-selected="true">Mission</button><button id="tab-routine" role="tab" aria-controls="routine" aria-selected="false">Routine</button><button id="tab-saved" role="tab" aria-controls="saved" aria-selected="false">Merkliste <span id="count"></span></button></nav>
-<section id="mission" class="panel" role="tabpanel" aria-labelledby="tab-mission"><p class="intro">Heute muss kein Meisterwerk entstehen. Nur eine Zeichnung.</p><div class="filters"><label>Motivwelt<select id="category"><option value="all">Alles</option><option value="daily">Alltag</option><option value="nature">Natur & Tiere</option><option value="fantasy">Fantasie</option><option value="places">Orte & Räume</option><option value="people">Menschen</option></select></label><label>Medium<select id="medium"><option value="any">Freie Wahl</option><option value="paper">Bleistift</option><option value="digital">Procreate</option></select></label><label>Zeit<select id="duration"><option value="any">Überraschung</option><option value="5">5 Minuten</option><option value="10">10 Minuten</option><option value="20">20 Minuten</option><option value="30">30 Minuten</option></select></label></div>
-<div class="mission" aria-live="polite" aria-atomic="true"><div class="mission-top"><span>✦ Deine Zeichenmission</span><span id="time-label"></span></div><div class="piece"><div class="copy"><p class="eyebrow">01 / Motiv</p><h2 id="motif"></h2></div><button class="reroll" data-roll="motif" aria-label="Anderes Motiv" title="Anderes Motiv">↻</button></div><div class="piece"><div class="copy"><p class="eyebrow">02 / Methode</p><h3 id="method"></h3><p class="hint" id="method-hint"></p></div><button class="reroll" data-roll="method" aria-label="Andere Methode" title="Andere Methode">↻</button></div><div class="piece"><div class="copy"><p class="eyebrow">03 / Herausforderung</p><h3 id="challenge"></h3><p class="hint" id="challenge-hint"></p></div><button class="reroll" data-roll="challenge" aria-label="Andere Herausforderung" title="Andere Herausforderung">↻</button></div></div><button class="primary" id="generate">✦ Neue Zeichenmission</button><div class="actions"><button class="secondary" id="save" aria-pressed="false">♡ Merken</button><button class="secondary" id="copy">Mission kopieren</button></div><p class="note">Die kleinen Pfeile tauschen jeweils nur einen Teil aus.</p><p class="status" id="message" role="status"></p></section>
+<section id="mission" class="panel" role="tabpanel" aria-labelledby="tab-mission"><p class="intro">Heute muss kein Meisterwerk entstehen. Nur eine Zeichnung.</p><div class="tools"><button id="world">✦ Meine Welt</button><button id="catalog">Inhalte</button><button id="prefs">Einstellungen</button></div><div class="filters"><label>Motivwelt<select id="category"><option value="all">Alles</option><option value="daily">Alltag</option><option value="nature">Natur & Tiere</option><option value="fantasy">Fantasie</option><option value="places">Orte & Räume</option><option value="people">Menschen</option></select></label><label>Medium<select id="medium"><option value="any">Freie Wahl</option><option value="random">Auswürfeln</option><option value="paper">Bleistift</option><option value="digital">Procreate</option></select></label><label>Zeit<select id="duration"><option value="any">Überraschung</option><option value="5">5 Minuten</option><option value="10">10 Minuten</option><option value="20">20 Minuten</option><option value="30">30 Minuten</option></select></label><label>Anspruch<select id="level"><option value="all">Alle Stufen</option><option value="1">Leicht</option><option value="2">Mittel</option><option value="3">Knifflig</option></select></label></div>
+<div class="mission" aria-live="polite" aria-atomic="true"><div class="mission-top"><span>✦ Deine Zeichenmission</span><span id="time-label"></span></div><div class="piece"><div class="copy"><p class="eyebrow">01 / Motiv</p><h2 id="motif"></h2></div><button class="reroll" data-roll="motif" aria-label="Anderes Motiv" title="Anderes Motiv">↻</button></div><div class="piece"><div class="copy"><p class="eyebrow">02 / Methode</p><h3 id="method"></h3><p class="hint" id="method-hint"></p></div><button class="reroll" data-roll="method" aria-label="Andere Methode" title="Andere Methode">↻</button></div><div class="piece"><div class="copy"><p class="eyebrow">03 / Herausforderung</p><h3 id="challenge"></h3><p class="hint" id="challenge-hint"></p></div><button class="reroll" data-roll="challenge" aria-label="Andere Herausforderung" title="Andere Herausforderung">↻</button></div></div><button class="primary" id="generate">✦ Neue Zeichenmission</button><div class="actions"><button class="secondary" id="save" aria-pressed="false">♡ Merken</button><button class="secondary" id="copy">Mission kopieren</button></div><p class="note">↻ tauscht einen Teil aus. Mit dem Schloss hältst du ihn fest. Medium und Zeit bleiben bei fester Auswahl gleich.</p><p class="status" id="message" role="status"></p></section>
 <section id="routine" class="panel" role="tabpanel" aria-labelledby="tab-routine" hidden><div class="routine-head"><h2 class="section-title">20 Minuten für dich</h2><span id="routine-count" class="tag"></span></div><p class="intro" id="today"></p><div class="track" role="progressbar" aria-label="Heutige Routine" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><div id="progress"></div></div><div id="routine-list"></div><button class="secondary" id="mini" style="width:100%">Heute nur 2 Minuten? Zählt auch!</button><button class="primary" id="routine-mission">Eine Mission für heute ziehen</button><p class="note">Kein Streak, kein schlechtes Gewissen. Jeder Tag ist ein neuer Anfang.</p></section>
 <section id="saved" class="panel" role="tabpanel" aria-labelledby="tab-saved" hidden><h2 class="section-title">Deine Ideensammlung</h2><p class="intro">Hier wohnen die Missionen, die du später ausprobieren möchtest.</p><div id="saved-list"></div></section>
 <footer class="foot"><span id="offline">Offline-Status wird geprüft …</span><button id="help">App installieren & Datenschutz</button></footer></main>
-<dialog id="help-dialog" class="dialog"><h2>Dein Zeichenfunke</h2><p><strong>iPhone und iPad:</strong> Öffne die veröffentlichte App in Safari, tippe auf Teilen, dann auf „Zum Home-Bildschirm“ und aktiviere falls angeboten „Als Web-App öffnen“.</p><p><strong>Android:</strong> Öffne die Website in Chrome und wähle im Menü „App installieren“ oder „Zum Startbildschirm hinzufügen“.</p><p>Nach erfolgreichem Offline-Setup funktioniert die App ohne Internet. Deine Merkliste und deine heutige Routine werden lokal auf diesem Gerät gespeichert. Es gibt keine Konten, keine Tracker und keine Synchronisierung. Das Löschen von Website-Daten kann auch deine Merkliste löschen.</p><button class="primary" id="close-help">Alles klar</button></dialog>
+<dialog id="help-dialog" class="dialog"><h2>Über Artie</h2><p><strong>iPhone und iPad:</strong> Öffne die veröffentlichte App in Safari, tippe auf Teilen, dann auf „Zum Home-Bildschirm“ und aktiviere falls angeboten „Als Web-App öffnen“.</p><p><strong>Android:</strong> Öffne die Website in Chrome und wähle im Menü „App installieren“ oder „Zum Startbildschirm hinzufügen“.</p><p>Nach erfolgreichem Offline-Setup funktioniert die App ohne Internet. Deine Inhalte, deine Merkliste und deine heutige Routine werden lokal auf diesem Gerät gespeichert. Es gibt keine Konten, keine Tracker und keine Synchronisierung. Das Löschen von Website-Daten kann auch deine Merkliste löschen.</p><button class="primary" id="close-help">Alles klar</button></dialog>
+<dialog id="library" class="dialog"><div class="bar"><h2 id="heading">Inhalte</h2><button class="secondary" id="done">Fertig</button></div>
+<label>Bereich<select id="kind"><option value="m">Motive</option><option value="t">Methoden</option><option value="c">Herausforderungen</option><option value="k">Kategorien</option></select></label>
+<label id="groupBox">Kategorie<select id="group"></select></label>
+<button class="primary" id="add">Hinzufügen</button><p id="info"></p>
+<input type="search" id="search" placeholder="Suchen …" aria-label="Inhalte suchen"><div id="rows"></div></dialog>
+<dialog id="editor" class="dialog"><form id="form"><h2 id="editTitle"></h2><label>Name<input id="name" required maxlength="100"></label>
+<label id="catBox">Kategorie<select id="cat"></select></label>
+<label id="hintBox">Tipp (optional)<input id="hint" maxlength="300"></label>
+<label id="diffBox">Anspruch<select id="diff"><option value="1">Leicht</option><option value="2">Mittel</option><option value="3">Knifflig</option></select></label>
+<label id="matBox">Medium<select id="mat"><option value="any">Alle Medien</option><option value="paper">Bleistift</option><option value="digital">Procreate</option></select></label>
+<div class="actions"><button type="button" class="secondary" id="cancel">Abbrechen</button><button class="secondary">Speichern</button></div></form></dialog>
+<dialog id="settings" class="dialog"><div class="bar"><h2>Einstellungen</h2><button class="secondary" id="exit">Fertig</button></div>
+<label>Design<select id="theme"><option value="light">Hell</option><option value="dark">Dunkel</option><option value="auto">Wie mein Gerät</option></select></label>
+<h3>Meine Standardfilter</h3><p id="summary"></p><button class="secondary" id="remember">Aktuelle Filter als Standard speichern</button>
+<button class="secondary" id="restore">Standard anwenden</button><p>Beim Start gelten deine Standards. Passende Missionen bleiben erhalten. Der Anspruch bestimmt die Schwierigkeit der Herausforderung.</p>
+<h3>Datensicherung</h3><p>Enthält alle eigenen Inhalte, Merkliste, Routine und Einstellungen. Ein Import ersetzt deinen Stand auf diesem Gerät.</p>
+<div class="actions"><button class="secondary" id="out">Exportieren</button><button class="secondary" id="importBtn">Importieren</button></div><input hidden type="file" id="file" accept=".json,application/json"></dialog>
 <script>
 'use strict';
 const motifs={daily:['Eine alte Teekanne','Ein Paar abgetragene Schuhe','Ein Stapel alter Bücher','Ein Schlüsselbund','Eine Schreibtischlampe','Dein Frühstückstisch','Eine Kaffeetasse','Ein zerknitterter Kassenzettel','Ein Regenschirm','Ein Wollknäuel','Ein Glas mit Zitronenscheiben','Eine Schere','Eine Topfpflanze auf dem Fensterbrett','Ein alter Wecker','Eine aufgeschlagene Tasche','Eine Brille auf einem Buch','Ein Glas mit Pinseln','Ein halb geschälter Apfel','Eine Gießkanne','Eine alte Kamera'],nature:['Eine schlafende Katze','Ein kurioses Insekt','Eine Schnecke','Eine Muschel','Ein Farnblatt','Eine Eichel mit Hut','Ein Vogel auf einem Ast','Eine Gruppe Pilze','Ein Fuchs im Schnee','Ein krummer Baum','Ein Frosch am Teich','Eine Feder','Ein Stein mit Moos','Ein Kaktus','Ein flatternder Nachtfalter','Eine Qualle','Ein Seepferdchen','Ein Berg aus Wolken','Eine Pfote','Ein Nest mit Eiern'],fantasy:['Ein Haus auf dem Rücken einer Schildkröte','Ein Pilzdorf','Ein Fantasievogel','Ein Roboter mit einem ungewöhnlichen Hobby','Ein Laden für magische Gegenstände','Ein Frosch mit Hut','Ein fliegendes Haus','Eine Bibliothek in einem Baum','Eine Maus in einer Teekanne','Ein Drache, der Brot backt','Eine Wolkenfabrik','Ein winziger Mondgarten','Eine Schnecke mit Wintergarten','Ein Gespenst mit Blumenstrauß','Ein Wal, der Sterne sammelt','Eine Stadt in einer Streichholzschachtel','Ein Taschenuhr-Tier','Ein Bücherwurm mit Lesebrille','Ein wandernder Leuchtturm','Ein Koffer voller kleiner Welten'],places:['Ein verwunschenes Gewächshaus','Ein winziges Café','Eine Straßenlaterne','Ein gemütlicher Lesesessel','Ein verlassener Bahnhof','Eine Gasse im Regen','Eine Dachterrasse','Eine alte Bibliothek','Eine Küche am Morgen','Ein Blumenladen','Ein Leuchtturm an der Küste','Eine Bushaltestelle','Ein Zimmer unterm Dach','Ein Marktstand','Eine Brücke über einen Bach','Ein kleines Atelier','Eine Treppe mit Pflanzen','Ein Schaufenster bei Nacht','Eine Bank im Park','Ein Blick aus dem Fenster'],people:['Deine eigene Hand','Ein Selbstporträt','Eine Person mit riesigem Schal','Jemand beim Lesen','Eine Tänzerin in Bewegung','Ein müder Pendler','Eine Person mit Regenschirm','Eine alte Frau beim Gärtnern','Ein Mensch mit Kaffeetasse','Ein Gesicht im Profil','Zwei Menschen im Gespräch','Eine Person beim Schuhe binden','Ein neugieriges Kind','Ein Koch beim Backen','Ein verträumtes Gesicht','Ein erstauntes Gesicht','Eine Person auf dem Fahrrad','Ein Musiker beim Spielen','Ein Mensch von hinten','Ein Charakter mit ungewöhnlicher Frisur']};
 const methods=[['Realistische Skizze','Beobachte die Proportionen und vereinfache zunächst die Details.'],['Cartoon','Übertreibe typische Merkmale und reduziere den Rest.'],['Geometrische Grundformen','Beginne mit Kugeln, Quadern, Zylindern und einfachen Flächen.'],['Lockere Gestenskizze','Fange Bewegung, Richtung oder den Gesamteindruck ein.'],['Detailstudie','Wähle einen kleinen, interessanten Ausschnitt des Motivs.'],['Buchillustration','Stelle dir vor, die Zeichnung erzählt eine kleine Geschichte.'],['Minimalistische Linienzeichnung','Suche die wenigen Linien, die das Motiv erkennbar machen.'],['Doodle','Zeichne frei, spielerisch und ohne Korrekturzwang.'],['Stilisierte Illustration','Vereinfache bewusst Formen und betone ihre Eigenheiten.'],['Aus dem Gedächtnis','Erinnere dich an die wichtigsten Formen oder erfinde sie.'],['Licht- und Schattenstudie','Setze eine Lichtquelle und gruppiere helle und dunkle Flächen.'],['Charakterdesign','Gib dem Motiv eine Persönlichkeit, Haltung oder Geschichte.'],['Silhouettenstudie','Arbeite zuerst mit der äußeren Form, ohne Details.'],['Negativraumstudie','Achte besonders auf die Formen zwischen und neben den Dingen.'],['Tonwertskizze','Arbeite mit wenigen klar unterscheidbaren Helligkeitswerten.'],['Perspektivskizze','Zeige Raum, Überlappung und Größenverhältnisse.']];
 // [Titel, Hinweis, Medium, unpassende Methoden (Indices)]
 const challenges=[['Ohne Radieren oder Rückgängig','Lass kleine Fehler stehen und zeichne einfach weiter.','any',[]],['Mit einer durchgehenden Linie','Hebe den Stift möglichst nicht ab.','any',[4,10,14]],['Nur Schwarz und Weiß','Konzentriere dich auf Kontraste statt Farben.','any',[]],['Mit der ungewohnten Hand','Es geht um Experimentieren, nicht um Präzision.','any',[]],['Aus einem ungewöhnlichen Blickwinkel','Versuche eine Draufsicht, Froschperspektive oder schräge Ansicht.','any',[]],['Nur Kreise und Rechtecke','Nutze die beiden Grundformen als Bausteine.','any',[0,4,10,13,14]],['Mit übertriebenen Proportionen','Vergrößere oder verkleinere einzelne Teile bewusst.','any',[0]],['Nur ein Stift oder Pinsel','Keine Werkzeugwechsel nötig.','any',[]],['Mit dramatischem Licht','Wähle eine starke, seitliche Lichtquelle.','any',[6,12]],['Auf einer winzigen Fläche','Zeichne ungefähr im Format einer Briefmarke.','any',[]],['In drei kleinen Varianten','Jede Variante darf schnell und unvollständig sein.','any',[]],['Mit nur fünf Linien','Welche fünf Linien tragen die meiste Information?','any',[4,10,14]],['Mit nur drei Farben','Wähle deine Palette, bevor du beginnst.','digital',[]],['Auf nur einer Ebene','Behandle die Leinwand wie ein Blatt Papier.','digital',[]],['Ohne hinein zu zoomen','Behalte die gesamte Leinwand im Blick.','digital',[]],['Nur mit einem Bleistift','Variiere Druck, Winkel und Strichrichtung.','paper',[]],['Nur mit Schraffuren','Baue die Wirkung mit parallelen oder gekreuzten Linien auf.','paper',[1,6,12]],['Nur mit drei Tonwerten','Hell, mittel, dunkel. Mehr brauchst du heute nicht.','any',[6]],['Mit einer unerwarteten Ergänzung','Füge ein kleines Detail hinzu, das eine Geschichte andeutet.','any',[]],['Erst ganz grob, dann ein Detail','Verwende den Großteil der Zeit auf die großen Formen.','any',[]],['Ohne auf das Ergebnis zu schielen','Versuche, häufiger auf das Motiv als auf die Zeichnung zu schauen; bei Fantasiemotiven auf die entstehenden Formen.','any',[]],['Mit sichtbaren Konstruktionslinien','Lass deine Hilfslinien als Teil der Skizze stehen.','any',[]]];
-const $=id=>document.getElementById(id); const key='zeichenfunke.v1'; let storageOK=true;let data={saved:[],filters:{category:'all',medium:'any',duration:'any'},current:null,routine:null};try{const raw=localStorage.getItem(key);if(raw){const p=JSON.parse(raw);if(p&&typeof p==='object'){data={...data,...p,filters:{...data.filters,...p.filters}};if(!Array.isArray(data.saved))data.saved=[];}}}catch(e){storageOK=false;}
+const $=id=>document.getElementById(id); const key='artie.v2'; let storageOK=true;let data={saved:[],filters:{category:'all',medium:'any',duration:'any'},current:null,routine:null};try{const raw=localStorage.getItem(key)??localStorage.getItem("zeichenfunke.v1");if(raw){const p=JSON.parse(raw);if(p&&typeof p==='object'){data={...data,...p,filters:{...data.filters,...p.filters}};if(!Array.isArray(data.saved))data.saved=[];}}}catch(e){storageOK=false;}
 function persist(){try{localStorage.setItem(key,JSON.stringify(data));}catch(e){storageOK=false;}}
 function say(s){$('message').textContent=s+(storageOK?'':' · Lokale Speicherung nicht verfügbar.');}
 function pick(arr,exclude){let a=arr.filter(x=>x!==exclude);if(!a.length)a=arr;return a[Math.floor(Math.random()*a.length)];}
-const media={any:'Freie Wahl',paper:'Bleistift',digital:'Procreate'};function filters(){return {category:$('category').value,medium:$('medium').value,duration:$('duration').value};}
-function options(f){return f.category==='all'?Object.values(motifs).flat():motifs[f.category]||Object.values(motifs).flat();}
+const media={any:'Freie Wahl',paper:'Bleistift',digital:'Procreate'};function filters(){return {level:$("level").value,category:$('category').value,medium:$('medium').value,duration:$('duration').value};}
 function validChallenges(medium,method){return challenges.map((x,i)=>i).filter(i=>(challenges[i][2]==='any'||challenges[i][2]===medium)&&!challenges[i][3].includes(method));}
-function valid(m){return m&&Object.values(motifs).flat().includes(m.motif)&&Number.isInteger(m.method)&&methods[m.method]&&Number.isInteger(m.challenge)&&challenges[m.challenge]&&Object.hasOwn(media,m.medium)&&[5,10,20,30].includes(m.time)&&validChallenges(m.medium,m.method).includes(m.challenge);}
-function generate(){const f=filters(),old=data.current,method=pick(methods.map((x,i)=>i),old?.method);data.current={motif:pick(options(f),old?.motif),method,challenge:pick(validChallenges(f.medium,method),old?.challenge),medium:f.medium,time:f.duration==='any'?pick([5,10,20,30],old?.time):Number(f.duration)};data.filters=f;render();say('');}
-function roll(part){const m=data.current; if(part==='motif')m.motif=pick(options(filters()),m.motif);if(part==='method'){const possible=methods.map((x,i)=>i).filter(i=>validChallenges(m.medium,i).includes(m.challenge));m.method=pick(possible,m.method);}if(part==='challenge')m.challenge=pick(validChallenges(m.medium,m.method),m.challenge);render();say('');}
+function valid(m){return m&&typeof m.motif==="string"&&Number.isInteger(m.method)&&methods[m.method]&&Number.isInteger(m.challenge)&&challenges[m.challenge]&&Object.hasOwn(media,m.medium)&&[5,10,20,30].includes(m.time)&&validChallenges(m.medium,m.method).includes(m.challenge);}
 function signature(m){return JSON.stringify([m.motif,m.method,m.challenge,m.medium,m.time]);}function same(a,b){return signature(a)===signature(b);}
-function render(){const m=data.current;$('motif').textContent=m.motif;$('method').textContent=methods[m.method][0];$('method-hint').textContent=methods[m.method][1];$('challenge').textContent=challenges[m.challenge][0];$('challenge-hint').textContent=challenges[m.challenge][1];$('time-label').textContent=m.time+' Min. · '+media[m.medium];const marked=data.saved.some(s=>same(s,m));$('save').textContent=marked?'♥ Gemerkt':'♡ Merken';$('save').setAttribute('aria-pressed',String(marked));$('count').textContent=data.saved.length?'('+data.saved.length+')':'';persist();renderSaved();}
-function missionText(m){return `Meine Zeichenmission · Zeichenfunke\nMotiv: ${m.motif}\nMethode: ${methods[m.method][0]}\nHerausforderung: ${challenges[m.challenge][0]}\nMedium: ${media[m.medium]}\nZeit: ${m.time} Minuten`;}
+function render(){const m=data.current;$('motif').textContent=m.motif;$('method').textContent=methods[m.method][0];$('method-hint').textContent=methods[m.method][1];$('challenge').textContent=challenges[m.challenge][0];$('challenge-hint').textContent=challenges[m.challenge][1];$('time-label').textContent=m.time+' Min. · '+media[m.medium];const marked=data.saved.some(s=>same(s,m));$('save').textContent=marked?'♥ Gemerkt':'♡ Merken';$('save').setAttribute('aria-pressed',String(marked));$('count').textContent=data.saved.length?'('+data.saved.length+')':'';syncUI();persist();renderSaved();}
+function missionText(m){return `Meine Zeichenmission · Artie\nMotiv: ${m.motif}\nMethode: ${methods[m.method][0]}\nHerausforderung: ${challenges[m.challenge][0]}\nMedium: ${media[m.medium]}\nZeit: ${m.time} Minuten`;}
 function tab(name){for(const id of ['mission','routine','saved']){$(id).hidden=id!==name;$('tab-'+id).setAttribute('aria-selected',String(id===name));$('tab-'+id).tabIndex=id===name?0:-1;}if(name==='routine')renderRoutine();if(name==='saved')renderSaved();}
-function renderSaved(){const el=$('saved-list');el.replaceChildren();if(!data.saved.length){const p=document.createElement('p');p.className='empty';p.textContent='Noch keine Mission gemerkt. Tippe auf das Herz, wenn dich eine Idee anlacht.';el.append(p);return;}for(const m of data.saved){if(!valid(m))continue;const card=document.createElement('article');card.className='saved-card';const tag=document.createElement('span');tag.className='tag';tag.textContent=media[m.medium]+' · '+m.time+' Min.';const h=document.createElement('h3');h.textContent=m.motif;const p=document.createElement('p');p.textContent=methods[m.method][0]+' / '+challenges[m.challenge][0];const a=document.createElement('div');a.className='actions';const load=document.createElement('button');load.className='secondary';load.textContent='Mission öffnen';load.onclick=()=>{data.current={...m};$('category').value='all';$('medium').value=m.medium;$('duration').value=String(m.time);data.filters=filters();render();tab('mission');say('Gemerkte Mission geöffnet.');};const del=document.createElement('button');del.className='secondary';del.textContent='Entfernen';del.setAttribute('aria-label',m.motif+' entfernen');del.onclick=()=>{data.saved=data.saved.filter(s=>!same(s,m));render();};a.append(load,del);card.append(tag,h,p,a);el.append(card);}}
+function renderSaved(){const el=$('saved-list');el.replaceChildren();if(!data.saved.length){const p=document.createElement('p');p.className='empty';p.textContent='Noch keine Mission gemerkt. Tippe auf das Herz, wenn dich eine Idee anlacht.';el.append(p);return;}for(const m of data.saved){if(!valid(m))continue;const card=document.createElement('article');card.className='saved-card';const tag=document.createElement('span');tag.className='tag';tag.textContent=media[m.medium]+' · '+m.time+' Min.';const h=document.createElement('h3');h.textContent=m.motif;const p=document.createElement('p');p.textContent=methods[m.method][0]+' / '+challenges[m.challenge][0];const a=document.createElement('div');a.className='actions';const load=document.createElement('button');load.className='secondary';load.textContent='Mission öffnen';load.onclick=()=>{data.locks={};$('level').value='all';data.current={...m};$('category').value='all';$('medium').value=m.medium;$('duration').value=String(m.time);data.filters=filters();render();tab('mission');say('Gemerkte Mission geöffnet.');};const del=document.createElement('button');del.className='secondary';del.textContent='Entfernen';del.setAttribute('aria-label',m.motif+' entfernen');del.onclick=()=>{data.saved=data.saved.filter(s=>!same(s,m));render();};a.append(load,del);card.append(tag,h,p,a);el.append(card);}}
 function dateKey(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}function todayRoutine(){const date=dateKey();if(!data.routine||data.routine.date!==date)data.routine={date,done:[false,false,false],mini:false};return data.routine;}
 const routineTasks=[['3 Minuten','Aufwärmen','Linien, Kreise, Ellipsen oder lockere Kritzeleien.'],['7 Minuten','Handwerk','Übe eine Technik aus deinem aktuellen Kursthema.'],['10 Minuten','Vergnügen','Zeichne frei oder nutze eine Zeichenmission.']];function renderRoutine(){const r=todayRoutine(),n=r.done.filter(Boolean).length;$('today').textContent=new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'numeric',month:'long'}).format(new Date());$('routine-count').textContent=n===3?'Geschafft!':r.mini?'Mini-Runde geschafft':n+' / 3';$('progress').style.width=(n/3*100)+'%';document.querySelector('.track').setAttribute('aria-valuenow',String(n));const el=$('routine-list');el.replaceChildren();routineTasks.forEach((t,i)=>{const a=document.createElement('div');a.className='routine-card';const l=document.createElement('label');const c=document.createElement('input');c.type='checkbox';c.checked=r.done[i];c.onchange=()=>{todayRoutine().done[i]=c.checked;renderRoutine();};const b=document.createElement('div');const time=document.createElement('span');time.className='minutes';time.textContent=t[0];const h=document.createElement('h3');h.textContent=t[1];const p=document.createElement('p');p.textContent=t[2];b.append(time,h,p);l.append(c,b);a.append(l);el.append(a);});$('mini').textContent=r.mini?'✓ Mini-Runde erledigt (rückgängig)':'Heute nur 2 Minuten? Zählt auch!';$('mini').setAttribute('aria-pressed',String(r.mini));persist();}
 for(const id of ['mission','routine','saved'])$('tab-'+id).onclick=()=>tab(id);document.querySelector('nav').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const ids=['mission','routine','saved'],i=ids.findIndex(x=>$('tab-'+x).getAttribute('aria-selected')==='true');const next=e.key==='Home'?0:e.key==='End'?2:(i+(e.key==='ArrowRight'?1:2))%3;tab(ids[next]);$('tab-'+ids[next]).focus();});
-for(const id of ['category','medium','duration']){const el=$(id);if([...el.options].some(o=>o.value===data.filters[id]))el.value=data.filters[id];el.onchange=()=>{const f=filters(),m=data.current;if(id==='category'&&!options(f).includes(m.motif))m.motif=pick(options(f));if(id==='medium'){m.medium=f.medium;if(!validChallenges(m.medium,m.method).includes(m.challenge))m.challenge=pick(validChallenges(m.medium,m.method));}if(id==='duration')m.time=f.duration==='any'?pick([5,10,20,30],m.time):Number(f.duration);data.filters=f;render();say('');};}
-document.querySelectorAll('[data-roll]').forEach(b=>b.onclick=()=>roll(b.dataset.roll));$('generate').onclick=generate;$('save').onclick=()=>{const m=data.current;if(data.saved.some(s=>same(s,m))){data.saved=data.saved.filter(s=>!same(s,m));render();say('Aus Merkliste entfernt.');}else{data.saved.unshift({...m});render();say(storageOK?'Mission gemerkt.':'Mission nur für diese Sitzung gemerkt.');}};$('copy').onclick=async()=>{const t=missionText(data.current);try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(t);say('Mission kopiert.');}catch(e){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy');}catch{}a.remove();if(ok)say('Mission kopiert.');else{window.prompt('Mission zum Kopieren:',t);}}};$('mini').onclick=()=>{const r=todayRoutine();r.mini=!r.mini;renderRoutine();};$('routine-mission').onclick=()=>{$('duration').value='10';generate();tab('mission');};$('help').onclick=()=>$('help-dialog').showModal();$('close-help').onclick=()=>$('help-dialog').close();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('routine').hidden)renderRoutine();});setInterval(()=>{if(!$('routine').hidden&&data.routine?.date!==dateKey())renderRoutine();},60000);
-data.saved=data.saved.filter(valid);if(valid(data.current))render();else generate();renderRoutine();tab('mission');if(!storageOK)say('Lokale Speicherung ist in diesem Browser nicht verfügbar.');
+document.querySelectorAll('[data-roll]').forEach(b=>b.onclick=()=>roll(b.dataset.roll));$('generate').onclick=generate;$('save').onclick=()=>{const m=data.current;if(data.saved.some(s=>same(s,m))){data.saved=data.saved.filter(s=>!same(s,m));render();say('Aus Merkliste entfernt.');}else{data.saved.unshift({...m});render();say(storageOK?'Mission gemerkt.':'Mission nur für diese Sitzung gemerkt.');}};$('copy').onclick=async()=>{const t=missionText(data.current);try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(t);say('Mission kopiert.');}catch(e){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy');}catch{}a.remove();if(ok)say('Mission kopiert.');else{window.prompt('Mission zum Kopieren:',t);}}};$('mini').onclick=()=>{const r=todayRoutine();r.mini=!r.mini;renderRoutine();};$('routine-mission').onclick=()=>{$('duration').value='10';data.locks.time=false;if(!draw())setFilters(data.filters);tab('mission');};$('help').onclick=()=>$('help-dialog').showModal();$('close-help').onclick=()=>$('help-dialog').close();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('routine').hidden)renderRoutine();});setInterval(()=>{if(!$('routine').hidden&&data.routine?.date!==dateKey())renderRoutine();},60000);
+const baseCats=[...$('category').options].slice(1).map(o=>[o.value,o.text]).concat([['world','Meine Welt']])
+const levels='1213232112332221321121'
+const initial=Object.entries(motifs).flatMap(([cat,list])=>list.map(name=>({cat,name})))
+const built={m:initial,t:methods.map(([name,hint])=>({name,hint})),c:challenges.map(([name,hint,mat],i)=>({name,hint,mat,diff:levels[i]})),k:baseCats.map(([id,name])=>({id,name}))}
+Object.assign(data,{own:data.own||{m:[],t:[],c:[],k:[]},off:data.off||[],stars:data.stars||[],locks:data.locks||{},recent:data.recent||[],theme:data.theme||'light'})
+const items=k=>built[k].concat(data.own[k])
+const active=(k,i)=>!items(k)[i]?.deleted&&!data.off.includes(k+i)
+function choices(el,list,value){
+ el.replaceChildren(...list.map(([id,name])=>new Option(name,id)))
+ if(list.some(x=>x[0]===value))el.value=value
+}
+function refresh(){
+ methods.length=built.t.length;challenges.length=built.c.length
+ for(const x of data.own.t)methods.push([x.name,x.hint])
+ for(const x of data.own.c)challenges.push([x.name,x.hint,x.mat,[]])
+ const cats=items('k').filter(x=>!x.deleted).map(x=>[x.id,x.name])
+ choices($('category'),[['all','Alles'],['stars','♥ Lieblinge'],...cats],data.filters.category)
+ choices($('group'),[['all','Alle Kategorien'],...cats],$('group').value)
+ choices($('cat'),cats,'world')
+}
+function pool(f){
+ return items('m').filter((x,i)=>active('m',i)&&(f.category==='all'||x.cat===f.category||f.category==='stars'&&data.stars.includes(x.name))).map(x=>x.name)
+}
+function pairs(f){
+ const result=[],cs=items('c')
+ for(let i=0;i<methods.length;i++)if(active('t',i))
+ for(const j of validChallenges(f.medium,i))if(active('c',j)&&(f.level==='all'||f.level===cs[j].diff))result.push([i,j])
+ return result
+}
+function draw(part='',keep=false){
+ const f=filters(),m=data.current||{},l=data.locks
+ let actual=f.medium
+ if(actual==='random'){
+ const allowed=['paper','digital'].filter(medium=>pairs({...f,medium}).some(([i,j])=>
+ (!(l.method||part)||m.method===i||part==='method')&&(!(l.challenge||part)||m.challenge===j||part==='challenge')))
+ actual=(l.medium||part||keep)&&allowed.includes(m.medium)?m.medium:pick(allowed,m.medium)
+ if(!actual){say('Keine passende Kombination für diese Auswahl.');return false}
+ }
+ const fixed=k=>m[k]!=null&&(l[k]||part&&part!==k)
+ let names=pool(f),ps=pairs({...f,medium:actual})
+ if(fixed('motif'))names=names.filter(x=>x===m.motif)
+ if(fixed('method'))ps=ps.filter(p=>p[0]===m.method)
+ if(fixed('challenge'))ps=ps.filter(p=>p[1]===m.challenge)
+ if(!names.length||!ps.length){
+  say(!names.length?'Kein passendes Motiv. Prüfe Kategorie, Schloss und aktive Inhalte.':'Keine passende Kombination. Prüfe Schlösser, Anspruch und aktive Inhalte.')
+  return false
+ }
+ const fresh=names.filter(x=>!data.recent.includes(x))
+ const motif=keep&&names.includes(m.motif)?m.motif:pick(fresh.length?fresh:names,m.motif)
+ const alternatives=ps.filter(([a,b])=>a!==m.method||b!==m.challenge)
+ const candidates=ps.filter(([a,b])=>(fixed('method')||a!==m.method)&&(fixed('challenge')||b!==m.challenge))
+ const [method,challenge]=(keep&&ps.find(([a,b])=>a===m.method&&b===m.challenge))||pick(candidates.length?candidates:alternatives.length?alternatives:ps)
+ const time=f.duration==='any'?((fixed('time')||keep)&&m.time||pick([5,10,20,30],m.time)):+f.duration
+ data.current={motif,method,challenge,time,medium:actual}
+ data.filters=f
+ if(data.recent[0]!==motif)data.recent=[motif,...data.recent.filter(x=>x!==motif)].slice(0,8)
+ render();say(!keep&&same(m,data.current)?'Keine weitere Variante mit dieser Auswahl.':'')
+ return true
+}
+function generate(){draw()}
+function roll(k){draw(k)}
+const parts={motif:'Motiv',method:'Methode',challenge:'Herausforderung',time:'Zeit',medium:'Medium'}
+for(const [k,name] of Object.entries(parts)){
+ const b=document.createElement('button');b.id='lock'+k;b.className='pin'
+ b.onclick=()=>{data.locks[k]=!data.locks[k];render();say(name+(data.locks[k]?' festgehalten.':' freigegeben.'))}
+ const r=document.querySelector('[data-roll="'+k+'"]')
+ const pair=document.createElement('div');pair.className='pair'
+ if(r){r.before(pair);pair.append(b,r)}
+ else{const select=$(k==='time'?'duration':k);select.after(pair);pair.append(select,b);pair.style.flexDirection='row';select.style.minWidth='0'}
+}
+function syncUI(){
+ for(const [k,name] of Object.entries(parts)){
+  const b=$('lock'+k),on=!!data.locks[k]
+  b.textContent=on?'🔒':'🔓';b.title=name+(on?' freigeben':' festhalten');b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',on)
+  const r=document.querySelector('[data-roll="'+k+'"]')
+  if(r)r.disabled=on
+  else $(k==='time'?'duration':k).disabled=on
+ }
+ $('time-label').textContent+=' · '+['','Leicht','Mittel','Knifflig'][items('c')[data.current.challenge].diff]
+}
+function setFilters(f){
+ for(const id of ['category','medium','duration','level']){
+  const el=$(id);el.value=f[id]||'all';if(!el.value)el.selectedIndex=0
+ }
+}
+for(const id of ['category','medium','duration','level'])$(id).onchange=()=>{
+ if(!draw('',true)){
+ const empty=id==='category'&&$('category').value==='world'&&!pool(filters()).length
+ setFilters(data.filters);if(empty)$('world').click()
+ }
+}
+const kind=()=>$('kind').value
+function action(label,fn){
+ const b=document.createElement('button');b.textContent=label;b.onclick=fn;return b
+}
+function changed(){
+ refresh();persist();list()
+}
+function list(){
+ const k=kind(),g=$('group').value,world=k==='m'&&g==='world'
+ $('heading').textContent=world?'Meine Welt':'Inhalte'
+ $('groupBox').hidden=k!=='m'
+ $('add').textContent='+ '+({m:'Motiv',t:'Methode',c:'Herausforderung',k:'Kategorie'})[k]+' hinzufügen'
+ $('info').replaceChildren()
+ if(k==='m'&&g!=='all'){
+ $('info').append(action('Aus dieser Kategorie ziehen',()=>{
+ data.locks.motif=false;$('category').value=g
+ if(!draw())setFilters(data.filters)
+ $('library').close()
+ }))
+ }
+ const rows=$('rows');rows.replaceChildren()
+ items(k).map((x,i)=>({x,i})).reverse().forEach(({x,i})=>{
+ if(x.deleted||k==='m'&&g!=='all'&&x.cat!==g||!x.name.toLowerCase().includes($('search').value.toLowerCase()))return
+ const row=document.createElement('div'),label=document.createElement('span')
+ row.className='row';label.textContent=x.name+(k==='c'?' · '+['','Leicht','Mittel','Knifflig'][x.diff]:'')
+ if(k==='m'){
+ const star=data.stars.includes(x.name)
+ const b=action(star?'♥':'♡',()=>{data.stars=star?data.stars.filter(a=>a!==x.name):[...data.stars,x.name];changed()})
+ b.setAttribute('aria-label','Lieblingsmotiv '+x.name);b.setAttribute('aria-pressed',star);row.append(b)
+ }
+ row.append(label)
+ if(k!=='k')row.append(action(active(k,i)?'Pausieren':'Aktivieren',()=>{
+ const id=k+i
+ data.off=data.off.includes(id)?data.off.filter(a=>a!==id):[...data.off,id]
+ changed()
+ }))
+ if(i>=built[k].length)row.append(action('Ändern',()=>edit(x)),action('Löschen',()=>{
+ if(k==='k'&&items('m').some(a=>!a.deleted&&a.cat===x.id))return alert('Verschiebe zuerst die Motive dieser Kategorie.')
+ if(!confirm('„'+x.name+'“ löschen? Gemerkte Missionen bleiben erhalten.'))return
+ x.deleted=true
+ if(k==='m')data.stars=data.stars.filter(a=>a!==x.name)
+ changed()
+ }))
+ rows.append(row)
+ })
+ if(!rows.children.length)rows.textContent=world&&!$('search').value?'Was möchtest du zeichnen? Füge dein erstes persönliches Motiv hinzu.':'Keine Einträge gefunden.'
+}
+function edit(x){
+ const k=kind()
+ $('editTitle').textContent=x?'Eintrag ändern':$('add').textContent.slice(2)
+ $('name').value=x?.name||'';$('name').placeholder=k==='m'?'z. B. Feli auf der Fensterbank':''
+ $('catBox').hidden=k!=='m';$('cat').value=x?.cat||($('group').value==='all'?'world':$('group').value)
+ $('hintBox').hidden=!['c','t'].includes(k);$('hint').value=x?.hint||''
+ $('diffBox').hidden=$('matBox').hidden=k!=='c'
+ $('mat').value=x?.mat||'any';$('diff').value=x?.diff||'2'
+ $('form').onsubmit=e=>{
+ e.preventDefault()
+ const name=$('name').value.trim()
+ if(!name||items(k).some(a=>a!==x&&!a.deleted&&a.name.toLowerCase()===name.toLowerCase()))return alert('Bitte gib einen neuen, eindeutigen Namen ein.')
+ const v={name}
+ if(k==='k')v.id=x?.id||'custom'+data.own.k.length
+ if(k==='m'){
+ v.cat=$('cat').value
+ if(x)data.stars=data.stars.map(a=>a===x.name?name:a)
+ $('group').value=v.cat
+ }
+ if(k==='t'||k==='c')v.hint=$('hint').value.trim()
+ if(k==='c'){v.diff=$('diff').value;v.mat=$('mat').value}
+ // Keep the original indices for saved missions when techniques change.
+ if(x&&['c','t'].includes(k)){
+ x.deleted=true;data.own[k].push(v)
+ }else if(x)Object.assign(x,v)
+ else data.own[k].push(v)
+ $('editor').close();$('search').value='';changed()
+ }
+ $('editor').showModal();$('name').focus()
+}
+$('cancel').onclick=()=>$('editor').close()
+$('add').onclick=()=>edit()
+$('done').onclick=()=>$('library').close()
+$('kind').onchange=$('group').onchange=()=>{$('search').value='';list()}
+$('search').oninput=list
+for(const id of ['world','catalog'])$(id).onclick=()=>{
+ $('kind').value='m';$('group').value=id==='world'?'world':'all';$('search').value='';list();$('library').showModal()
+}
+const dark=matchMedia('(prefers-color-scheme: dark)')
+function theme(){
+ const d=data.theme==='dark'||data.theme==='auto'&&dark.matches
+ document.documentElement.classList.toggle('dark',d)
+ document.querySelector('meta[name=theme-color]').content=d?'#182521':'#f6f1e7'
+}
+dark.onchange=theme
+$('theme').onchange=()=>{data.theme=$('theme').value;theme();persist()}
+function summary(){
+ $('summary').textContent=data.defaults?Object.entries(data.defaults).map(([k,v])=>[...$(k).options].find(o=>o.value===v)?.text||'–').join(' · '):'Zuletzt verwendete Filter'
+}
+$('prefs').onclick=()=>{$('theme').value=data.theme;summary();$('settings').showModal()}
+$('exit').onclick=()=>$('settings').close()
+$('remember').onclick=()=>{data.defaults=filters();persist();summary()}
+$('restore').onclick=()=>{
+ data.locks={};setFilters(data.defaults||data.filters)
+ if(!draw('',true))setFilters(data.filters)
+ $('settings').close()
+}
+$('out').onclick=()=>{
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([JSON.stringify({artie:2,data})],{type:'application/json'}))
+ link.download='Artie-'+dateKey()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+$('importBtn').onclick=()=>$('file').click()
+$('file').onchange=async()=>{
+ const file=$('file').files[0];if(!file)return
+ $('file').value=''
+ const previous=data
+ try{
+ const obj=JSON.parse(await file.text()),p=obj.data
+ const strings=a=>Array.isArray(a)&&a.every(s=>typeof s==='string')
+ if(obj.artie!==2||!strings(p.off)||!strings(p.recent)||!strings(p.stars)||!p.filters||!p.locks||!Array.isArray(p.saved))throw Error()
+ for(const k of ['m','t','c','k']){
+ if(!Array.isArray(p.own[k])||p.own[k].some(x=>typeof x.name!=='string'||(k==='k'&&!/^custom\d+$/.test(x.id))||(k==='c'&&(!Object.hasOwn(media,x.mat)||!['1','2','3'].includes(x.diff)))))throw Error()
+ }
+ if(p.routine&&(!Array.isArray(p.routine.done)||p.routine.done.length!==3))throw Error()
+ if(typeof p.locks!=='object'||typeof p.filters!=='object')throw Error()
+ if(p.defaults&&Object.keys(p.defaults).sort().join()!=='category,duration,level,medium')throw Error()
+ data=p;refresh()
+ if(!valid(p.current)||!p.saved.every(valid))throw Error()
+ data=previous;refresh()
+ if(!confirm('Alle lokalen Artie-Daten durch diese Sicherung ersetzen?'))return
+ localStorage.setItem(key,JSON.stringify(p));location.reload()
+ }catch{data=previous;refresh();alert('Import fehlgeschlagen. Prüfe die Artie-Datei und den verfügbaren Speicher.')}
+}
+refresh();theme();data.saved=data.saved.filter(valid)
+setFilters(data.defaults||data.filters)
+if(!valid(data.current)){data.current=null;data.locks={}}
+if(!data.current||data.defaults&&Object.keys(data.defaults).some(k=>data.filters[k]!==data.defaults[k])){
+ if(data.defaults)data.locks={}
+ if(!draw('',true)){setFilters(data.filters);if(data.current)render()}
+}else render()
+renderRoutine();tab('mission');if(!storageOK)say('Lokale Speicherung ist in diesem Browser nicht verfügbar.')
 if('serviceWorker' in navigator&&location.protocol!=='file:'){navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('offline').textContent='✓ Offline bereit';}).catch(()=>{$('offline').textContent='Offline-Setup nicht verfügbar';});}else{$('offline').textContent='Lokale Vorschau · Installation über HTTPS';}
 </script></body></html>
