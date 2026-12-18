@@ -24,12 +24,65 @@
 #message{font-size:14px;height:auto}
 @media(max-width:480px){.pair{flex-direction:column}.tools button{padding:5px 8px;font-size:13px}.piece{padding:14px}.row button{padding:6px}}
 @media(max-width:550px){.filters label:nth-child(2),.filters label:nth-child(3){grid-column:span 2}.filters label:nth-child(4){grid-column:2;grid-row:1}.filters label:first-child{grid-column:1;grid-row:1}.filters .pair{display:flex}.filters .pair select{flex:1}}
+nav button{padding:3px;min-width:0}nav button:last-child{flex:1.35}
+@media(max-width:400px){nav button{font-size:12px}nav{gap:1px}}
+#studio{--sage:#dce7dc;overflow-wrap:anywhere}.dark #studio{--sage:#354d43}
+#clock{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(12px,4vw,25px);text-align:center}
+#clock .tools{margin-bottom:6px}#taskTitle{font:500 clamp(24px,5vw,36px)/1.16 Georgia,serif;margin:8px 0}
+#taskTip,#upcoming,#wakeInfo,#total{font-size:14px;color:var(--muted);margin:8px auto}
+#dial{display:grid;place-items:center;position:relative;background:conic-gradient(var(--accent) var(--arc,0%),var(--sage) 0);border-radius:50%;width:min(57vw,31dvh,260px);aspect-ratio:1;margin:18px auto}
+#dial:before{content:"";position:absolute;inset:8px;background:var(--paper);border-radius:50%}
+#digits{position:relative;font-size:clamp(20px,min(10vw,5.5dvh),48px);font-weight:550;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#clock.expanded{position:fixed;inset:0;z-index:100;border-radius:0;overflow:auto;padding:max(20px,env(safe-area-inset-top)) 5vw max(24px,env(safe-area-inset-bottom))}
+#clock.expanded>*{max-width:680px;margin-left:auto;margin-right:auto}
+#clock.expanded #dial{width:min(75vw,39dvh,410px)}
+.switches,.inputs{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.switches label{display:flex;align-items:center;gap:5px;font-size:14px;min-height:44px}
+.switches input{width:20px;height:20px;accent-color:var(--accent)}
+.inputs label{flex:1;min-width:70px;font-size:14px}
+.inputs input{font:inherit;font-size:16px;display:block;width:100%;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+#setup h2{margin:24px 0 10px}
+#presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#presets button,#mySeries button,#steps button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:14px;font:inherit;padding:9px;overflow-wrap:anywhere}
+#presets button{text-align:left;font-weight:650;padding:14px}
+#presets button:last-child{grid-column:1/-1;background:var(--warm)}
+#presets small{display:block;color:var(--muted);margin-top:5px}
+#steps article{border-top:1px solid var(--line);padding:10px 0}
+#steps .tools{justify-content:flex-end}
+#missionTimer,#routineTimer{width:100%;margin-top:10px}
 </style></head><body><main>
-<header><div class="brand"><img src="icons/icon-192.png" alt=""><div><h1>Artie</h1><p>Ein kleiner Funke. Eine neue Idee.</p></div></div><span class="version">v0.2.0</span></header>
-<nav aria-label="Bereiche" role="tablist"><button id="tab-mission" role="tab" aria-controls="mission" aria-selected="true">Mission</button><button id="tab-routine" role="tab" aria-controls="routine" aria-selected="false">Routine</button><button id="tab-saved" role="tab" aria-controls="saved" aria-selected="false">Merkliste <span id="count"></span></button></nav>
+<header><div class="brand"><img src="icons/icon-192.png" alt=""><div><h1>Artie</h1><p>Ein kleiner Funke. Eine neue Idee.</p></div></div><span class="version">v0.3.0</span></header>
+<nav aria-label="Bereiche" role="tablist"><button id="tab-mission" role="tab" aria-controls="mission" aria-selected="true">Mission</button><button id="tab-studio" role="tab" aria-controls="studio" aria-selected="false">Timer</button><button id="tab-routine" role="tab" aria-controls="routine" aria-selected="false">Routine</button><button id="tab-saved" role="tab" aria-controls="saved" aria-selected="false">Merkliste <span id="count"></span></button></nav>
 <section id="mission" class="panel" role="tabpanel" aria-labelledby="tab-mission"><p class="intro">Heute muss kein Meisterwerk entstehen. Nur eine Zeichnung.</p><div class="tools"><button id="world">✦ Meine Welt</button><button id="catalog">Inhalte</button><button id="prefs">Einstellungen</button></div><div class="filters"><label>Motivwelt<select id="category"><option value="all">Alles</option><option value="daily">Alltag</option><option value="nature">Natur & Tiere</option><option value="fantasy">Fantasie</option><option value="places">Orte & Räume</option><option value="people">Menschen</option></select></label><label>Medium<select id="medium"><option value="any">Freie Wahl</option><option value="random">Auswürfeln</option><option value="paper">Bleistift</option><option value="digital">Procreate</option></select></label><label>Zeit<select id="duration"><option value="any">Überraschung</option><option value="5">5 Minuten</option><option value="10">10 Minuten</option><option value="20">20 Minuten</option><option value="30">30 Minuten</option></select></label><label>Anspruch<select id="level"><option value="all">Alle Stufen</option><option value="1">Leicht</option><option value="2">Mittel</option><option value="3">Knifflig</option></select></label></div>
-<div class="mission" aria-live="polite" aria-atomic="true"><div class="mission-top"><span>✦ Deine Zeichenmission</span><span id="time-label"></span></div><div class="piece"><div class="copy"><p class="eyebrow">01 / Motiv</p><h2 id="motif"></h2></div><button class="reroll" data-roll="motif" aria-label="Anderes Motiv" title="Anderes Motiv">↻</button></div><div class="piece"><div class="copy"><p class="eyebrow">02 / Methode</p><h3 id="method"></h3><p class="hint" id="method-hint"></p></div><button class="reroll" data-roll="method" aria-label="Andere Methode" title="Andere Methode">↻</button></div><div class="piece"><div class="copy"><p class="eyebrow">03 / Herausforderung</p><h3 id="challenge"></h3><p class="hint" id="challenge-hint"></p></div><button class="reroll" data-roll="challenge" aria-label="Andere Herausforderung" title="Andere Herausforderung">↻</button></div></div><button class="primary" id="generate">✦ Neue Zeichenmission</button><div class="actions"><button class="secondary" id="save" aria-pressed="false">♡ Merken</button><button class="secondary" id="copy">Mission kopieren</button></div><p class="note">↻ tauscht einen Teil aus. Mit dem Schloss hältst du ihn fest. Medium und Zeit bleiben bei fester Auswahl gleich.</p><p class="status" id="message" role="status"></p></section>
-<section id="routine" class="panel" role="tabpanel" aria-labelledby="tab-routine" hidden><div class="routine-head"><h2 class="section-title">20 Minuten für dich</h2><span id="routine-count" class="tag"></span></div><p class="intro" id="today"></p><div class="track" role="progressbar" aria-label="Heutige Routine" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><div id="progress"></div></div><div id="routine-list"></div><button class="secondary" id="mini" style="width:100%">Heute nur 2 Minuten? Zählt auch!</button><button class="primary" id="routine-mission">Eine Mission für heute ziehen</button><p class="note">Kein Streak, kein schlechtes Gewissen. Jeder Tag ist ein neuer Anfang.</p></section>
+<div class="mission" aria-live="polite" aria-atomic="true"><div class="mission-top"><span>✦ Deine Zeichenmission</span><span id="time-label"></span></div><div class="piece"><div class="copy"><p class="eyebrow">01 / Motiv</p><h2 id="motif"></h2></div><button class="reroll" data-roll="motif" aria-label="Anderes Motiv" title="Anderes Motiv">↻</button></div><div class="piece"><div class="copy"><p class="eyebrow">02 / Methode</p><h3 id="method"></h3><p class="hint" id="method-hint"></p></div><button class="reroll" data-roll="method" aria-label="Andere Methode" title="Andere Methode">↻</button></div><div class="piece"><div class="copy"><p class="eyebrow">03 / Herausforderung</p><h3 id="challenge"></h3><p class="hint" id="challenge-hint"></p></div><button class="reroll" data-roll="challenge" aria-label="Andere Herausforderung" title="Andere Herausforderung">↻</button></div></div><button class="secondary" id="missionTimer">◷ Mission mit Timer zeichnen</button><button class="primary" id="generate">✦ Neue Zeichenmission</button><div class="actions"><button class="secondary" id="save" aria-pressed="false">♡ Merken</button><button class="secondary" id="copy">Mission kopieren</button></div><p class="note">↻ tauscht einen Teil aus. Mit dem Schloss hältst du ihn fest. Medium und Zeit bleiben bei fester Auswahl gleich.</p><p class="status" id="message" role="status"></p></section>
+<section id="studio" role="tabpanel" aria-labelledby="tab-studio" hidden>
+<div id="clock">
+<div class="tools"><button id="focusMode">⛶ Vollbild</button><button id="endTimer">Beenden</button></div>
+<p class="eyebrow" id="phase" role="status"></p>
+<h2 id="taskTitle"></h2><p id="taskTip"></p>
+<div id="dial"><span id="digits" role="timer">05:00</span></div>
+<p id="upcoming"></p>
+<button class="primary" id="toggleClock">Starten</button>
+<div class="actions"><button class="secondary" id="restart">Zurücksetzen</button><button class="secondary" id="advance">Weiter</button></div>
+<div class="switches"><label><input id="chime" type="checkbox"> Signalton</label><label><input id="awake" type="checkbox"> Display wach halten</label></div>
+<small id="wakeInfo"></small>
+</div>
+<div id="setup">
+<h2 class="section-title">Deine Zeichenzeit</h2>
+<div class="inputs"><label>Minuten<input id="minutes" type="number" min="0" max="999" value="5" inputmode="numeric"></label><label>Sekunden<input id="seconds" type="number" min="0" max="59" value="0" inputmode="numeric"></label></div>
+<div class="actions"><button class="secondary" id="countdown">Countdown</button><button class="secondary" id="watch">Stoppuhr</button></div>
+<h2 class="section-title">Schnellstart</h2><div id="presets"></div>
+<h2 class="section-title">Meine Serien</h2><div id="mySeries"></div>
+<button class="primary" id="addSeries">＋ Eigene Serie erstellen</button>
+<p class="note">Die Übungen wechseln automatisch. Im Hintergrund kann der Signalton ausbleiben. Beim Zurückkehren zeigt Artie die aktuelle Zeit an.</p>
+</div></section>
+<dialog class="dialog" id="seriesDialog"><form id="seriesForm">
+<div class="bar"><h2>Übungsserie</h2><button class="secondary" type="button" id="dismiss">Abbrechen</button></div>
+<label>Name der Serie<input required maxlength="70" id="seriesName" placeholder="Meine Skizzenrunde"></label>
+<div id="steps"></div><button class="secondary" type="button" id="addStep">＋ Übung</button>
+<p id="total"></p><button class="primary">Serie speichern</button>
+</form></dialog>
+<section id="routine" class="panel" role="tabpanel" aria-labelledby="tab-routine" hidden><div class="routine-head"><h2 class="section-title">20 Minuten für dich</h2><span id="routine-count" class="tag"></span></div><p class="intro" id="today"></p><div class="track" role="progressbar" aria-label="Heutige Routine" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><div id="progress"></div></div><button class="secondary" id="routineTimer">◷ 20-Minuten-Routine starten</button><div id="routine-list"></div><button class="secondary" id="mini" style="width:100%">Heute nur 2 Minuten? Zählt auch!</button><button class="primary" id="routine-mission">Eine Mission für heute ziehen</button><p class="note">Kein Streak, kein schlechtes Gewissen. Jeder Tag ist ein neuer Anfang.</p></section>
 <section id="saved" class="panel" role="tabpanel" aria-labelledby="tab-saved" hidden><h2 class="section-title">Deine Ideensammlung</h2><p class="intro">Hier wohnen die Missionen, die du später ausprobieren möchtest.</p><div id="saved-list"></div></section>
 <footer class="foot"><span id="offline">Offline-Status wird geprüft …</span><button id="help">App installieren & Datenschutz</button></footer></main>
 <dialog id="help-dialog" class="dialog"><h2>Über Artie</h2><p><strong>iPhone und iPad:</strong> Öffne die veröffentlichte App in Safari, tippe auf Teilen, dann auf „Zum Home-Bildschirm“ und aktiviere falls angeboten „Als Web-App öffnen“.</p><p><strong>Android:</strong> Öffne die Website in Chrome und wähle im Menü „App installieren“ oder „Zum Startbildschirm hinzufügen“.</p><p>Nach erfolgreichem Offline-Setup funktioniert die App ohne Internet. Deine Inhalte, deine Merkliste und deine heutige Routine werden lokal auf diesem Gerät gespeichert. Es gibt keine Konten, keine Tracker und keine Synchronisierung. Das Löschen von Website-Daten kann auch deine Merkliste löschen.</p><button class="primary" id="close-help">Alles klar</button></dialog>
@@ -66,11 +119,11 @@ function valid(m){return m&&typeof m.motif==="string"&&Number.isInteger(m.method
 function signature(m){return JSON.stringify([m.motif,m.method,m.challenge,m.medium,m.time]);}function same(a,b){return signature(a)===signature(b);}
 function render(){const m=data.current;$('motif').textContent=m.motif;$('method').textContent=methods[m.method][0];$('method-hint').textContent=methods[m.method][1];$('challenge').textContent=challenges[m.challenge][0];$('challenge-hint').textContent=challenges[m.challenge][1];$('time-label').textContent=m.time+' Min. · '+media[m.medium];const marked=data.saved.some(s=>same(s,m));$('save').textContent=marked?'♥ Gemerkt':'♡ Merken';$('save').setAttribute('aria-pressed',String(marked));$('count').textContent=data.saved.length?'('+data.saved.length+')':'';syncUI();persist();renderSaved();}
 function missionText(m){return `Meine Zeichenmission · Artie\nMotiv: ${m.motif}\nMethode: ${methods[m.method][0]}\nHerausforderung: ${challenges[m.challenge][0]}\nMedium: ${media[m.medium]}\nZeit: ${m.time} Minuten`;}
-function tab(name){for(const id of ['mission','routine','saved']){$(id).hidden=id!==name;$('tab-'+id).setAttribute('aria-selected',String(id===name));$('tab-'+id).tabIndex=id===name?0:-1;}if(name==='routine')renderRoutine();if(name==='saved')renderSaved();}
+function tab(name){for(const id of ['mission','studio','routine','saved']){$(id).hidden=id!==name;$('tab-'+id).setAttribute('aria-selected',String(id===name));$('tab-'+id).tabIndex=id===name?0:-1;}if(name==='routine')renderRoutine();if(name==='saved')renderSaved();}
 function renderSaved(){const el=$('saved-list');el.replaceChildren();if(!data.saved.length){const p=document.createElement('p');p.className='empty';p.textContent='Noch keine Mission gemerkt. Tippe auf das Herz, wenn dich eine Idee anlacht.';el.append(p);return;}for(const m of data.saved){if(!valid(m))continue;const card=document.createElement('article');card.className='saved-card';const tag=document.createElement('span');tag.className='tag';tag.textContent=media[m.medium]+' · '+m.time+' Min.';const h=document.createElement('h3');h.textContent=m.motif;const p=document.createElement('p');p.textContent=methods[m.method][0]+' / '+challenges[m.challenge][0];const a=document.createElement('div');a.className='actions';const load=document.createElement('button');load.className='secondary';load.textContent='Mission öffnen';load.onclick=()=>{data.locks={};$('level').value='all';data.current={...m};$('category').value='all';$('medium').value=m.medium;$('duration').value=String(m.time);data.filters=filters();render();tab('mission');say('Gemerkte Mission geöffnet.');};const del=document.createElement('button');del.className='secondary';del.textContent='Entfernen';del.setAttribute('aria-label',m.motif+' entfernen');del.onclick=()=>{data.saved=data.saved.filter(s=>!same(s,m));render();};a.append(load,del);card.append(tag,h,p,a);el.append(card);}}
 function dateKey(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}function todayRoutine(){const date=dateKey();if(!data.routine||data.routine.date!==date)data.routine={date,done:[false,false,false],mini:false};return data.routine;}
 const routineTasks=[['3 Minuten','Aufwärmen','Linien, Kreise, Ellipsen oder lockere Kritzeleien.'],['7 Minuten','Handwerk','Übe eine Technik aus deinem aktuellen Kursthema.'],['10 Minuten','Vergnügen','Zeichne frei oder nutze eine Zeichenmission.']];function renderRoutine(){const r=todayRoutine(),n=r.done.filter(Boolean).length;$('today').textContent=new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'numeric',month:'long'}).format(new Date());$('routine-count').textContent=n===3?'Geschafft!':r.mini?'Mini-Runde geschafft':n+' / 3';$('progress').style.width=(n/3*100)+'%';document.querySelector('.track').setAttribute('aria-valuenow',String(n));const el=$('routine-list');el.replaceChildren();routineTasks.forEach((t,i)=>{const a=document.createElement('div');a.className='routine-card';const l=document.createElement('label');const c=document.createElement('input');c.type='checkbox';c.checked=r.done[i];c.onchange=()=>{todayRoutine().done[i]=c.checked;renderRoutine();};const b=document.createElement('div');const time=document.createElement('span');time.className='minutes';time.textContent=t[0];const h=document.createElement('h3');h.textContent=t[1];const p=document.createElement('p');p.textContent=t[2];b.append(time,h,p);l.append(c,b);a.append(l);el.append(a);});$('mini').textContent=r.mini?'✓ Mini-Runde erledigt (rückgängig)':'Heute nur 2 Minuten? Zählt auch!';$('mini').setAttribute('aria-pressed',String(r.mini));persist();}
-for(const id of ['mission','routine','saved'])$('tab-'+id).onclick=()=>tab(id);document.querySelector('nav').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const ids=['mission','routine','saved'],i=ids.findIndex(x=>$('tab-'+x).getAttribute('aria-selected')==='true');const next=e.key==='Home'?0:e.key==='End'?2:(i+(e.key==='ArrowRight'?1:2))%3;tab(ids[next]);$('tab-'+ids[next]).focus();});
+for(const id of ['mission','studio','routine','saved'])$('tab-'+id).onclick=()=>tab(id);document.querySelector('nav').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const ids=['mission','studio','routine','saved'],i=ids.findIndex(x=>$('tab-'+x).getAttribute('aria-selected')==='true');const next=e.key==='Home'?0:e.key==='End'?3:(i+(e.key==='ArrowRight'?1:3))%4;tab(ids[next]);$('tab-'+ids[next]).focus();});
 document.querySelectorAll('[data-roll]').forEach(b=>b.onclick=()=>roll(b.dataset.roll));$('generate').onclick=generate;$('save').onclick=()=>{const m=data.current;if(data.saved.some(s=>same(s,m))){data.saved=data.saved.filter(s=>!same(s,m));render();say('Aus Merkliste entfernt.');}else{data.saved.unshift({...m});render();say(storageOK?'Mission gemerkt.':'Mission nur für diese Sitzung gemerkt.');}};$('copy').onclick=async()=>{const t=missionText(data.current);try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(t);say('Mission kopiert.');}catch(e){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy');}catch{}a.remove();if(ok)say('Mission kopiert.');else{window.prompt('Mission zum Kopieren:',t);}}};$('mini').onclick=()=>{const r=todayRoutine();r.mini=!r.mini;renderRoutine();};$('routine-mission').onclick=()=>{$('duration').value='10';data.locks.time=false;if(!draw())setFilters(data.filters);tab('mission');};$('help').onclick=()=>$('help-dialog').showModal();$('close-help').onclick=()=>$('help-dialog').close();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('routine').hidden)renderRoutine();});setInterval(()=>{if(!$('routine').hidden&&data.routine?.date!==dateKey())renderRoutine();},60000);
 const baseCats=[...$('category').options].slice(1).map(o=>[o.value,o.text]).concat([['world','Meine Welt']])
 const levels='1213232112332221321121'
@@ -269,7 +322,7 @@ $('restore').onclick=()=>{
 }
 $('out').onclick=()=>{
  const link=document.createElement('a')
- link.href=URL.createObjectURL(new Blob([JSON.stringify({artie:2,data})],{type:'application/json'}))
+ link.href=URL.createObjectURL(new Blob([JSON.stringify({artie:2,data:{...data,session:undefined}})],{type:'application/json'}))
  link.download='Artie-'+dateKey()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
 }
 $('importBtn').onclick=()=>$('file').click()
@@ -287,7 +340,7 @@ $('file').onchange=async()=>{
  if(p.routine&&(!Array.isArray(p.routine.done)||p.routine.done.length!==3))throw Error()
  if(typeof p.locks!=='object'||typeof p.filters!=='object')throw Error()
  if(p.defaults&&Object.keys(p.defaults).sort().join()!=='category,duration,level,medium')throw Error()
- data=p;refresh()
+ if(p.series!==undefined&&(!Array.isArray(p.series)||!p.series.every(validSeries)))throw Error();delete p.session;data=p;refresh()
  if(!valid(p.current)||!p.saved.every(valid))throw Error()
  data=previous;refresh()
  if(!confirm('Alle lokalen Artie-Daten durch diese Sicherung ersetzen?'))return
@@ -303,4 +356,194 @@ if(!data.current||data.defaults&&Object.keys(data.defaults).some(k=>data.filters
 }else render()
 renderRoutine();tab('mission');if(!storageOK)say('Lokale Speicherung ist in diesem Browser nicht verfügbar.')
 if('serviceWorker' in navigator&&location.protocol!=='file:'){navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('offline').textContent='✓ Offline bereit';}).catch(()=>{$('offline').textContent='Offline-Setup nicht verfügbar';});}else{$('offline').textContent='Lokale Vorschau · Installation über HTTPS';}
+
+function validSeries(s){
+ return s&&typeof s.name==='string'&&s.name.trim()&&Array.isArray(s.steps)&&s.steps.length>0&&s.steps.length<=100&&s.steps.every(x=>typeof x.name==='string'&&x.name.trim()&&Number.isInteger(x.sec)&&x.sec>0&&x.sec<60000)
+}
+;(()=>{
+const step=(name,min,tip='')=>({name,sec:min*60,tip})
+const presets=[
+ {name:'Kaffeepause',steps:[step('Lockere Linien',1,'Zeichne Linien in einem Schwung.'),step('Deine Tasse',4,'Beginne mit der Ellipse am oberen Rand.')]},
+ {name:'Kleine Zeichenrunde',steps:[step('Kreise und Ellipsen',2),step('Dein Schlüsselbund',5,'Suche zuerst die großen Formen.'),step('Ein Detail',3,'Vergrößere einen kleinen Ausschnitt.')]},
+ {name:'Feierabendatelier',steps:[step('Linien zum Aufwärmen',2),step('Kreise und Ellipsen',3),step('Aus dem Kopf',5,'Zeichne einen vertrauten Gegenstand aus der Erinnerung.'),step('Nach Vorlage',5,'Schau ihn jetzt genau an und zeichne ihn erneut.'),step('Freies Zeichnen',5)]},
+ {name:'Kreative Auszeit',steps:[step('Fließende Linien',3),step('Drei Miniaturskizzen',6,'Finde drei Ansichten eines Gegenstands.'),step('Lieblingsansicht',15,'Arbeite die interessanteste Ansicht aus.'),step('Licht und Schatten',6,'Ergänze die drei dunkelsten Flächen.')]},
+]
+const sum=a=>a.reduce((n,x)=>n+x.sec,0)
+const fmt=n=>[...(n>=3600?[Math.floor(n/3600)]:[]),Math.floor(n/60)%60,n%60].map(x=>String(x).padStart(2,'0')).join(':')
+const duration=n=>n%60?fmt(n):n/60+' Min.'
+data.series??=[]
+data.timerPrefs??={sound:true,wake:false}
+let s=data.session, audio, lock, pending=false, stage=-1
+const running=()=>s?.state==='run'
+const elapsed=()=>s.ms+(running()?Math.max(0,Date.now()-s.start):0)
+function enableSound(){
+ if(!data.timerPrefs.sound)return
+ try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume().catch(()=>{})}catch{}
+}
+function signal(){
+ if(!data.timerPrefs.sound||!audio||document.hidden)return
+ try{
+ for(const [i,hz] of [523.25,659.25].entries()){
+ const a=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.16
+ a.frequency.value=hz;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.09,t+.025);g.gain.exponentialRampToValueAtTime(.001,t+.6)
+ a.connect(g);g.connect(audio.destination);a.start(t);a.stop(t+.62)
+ }
+ }catch{}
+}
+const wantsLock=()=>running()&&data.timerPrefs.wake&&!document.hidden
+async function wake(){
+ if(!wantsLock()){
+ if(lock){lock.release().catch(()=>{});lock=null}
+ $('wakeInfo').textContent='';return
+ }
+ if(lock||pending)return
+ pending=true
+ try{
+ const w=await navigator.wakeLock.request('screen')
+ if(!wantsLock()){await w.release();return}
+ lock=w;$('wakeInfo').textContent='Display bleibt wach'
+ w.addEventListener('release',()=>{if(lock===w){lock=null;$('wakeInfo').textContent='Displaysperre wieder möglich'}})
+ }catch{$('wakeInfo').textContent='Das Gerät kann die Displaysperre hier nicht verhindern.'}
+ finally{pending=false}
+}
+function saveClock(){data.session=s;persist();wake()}
+function tick(){
+ if(!s)return
+ const ms=elapsed(),list=s.steps
+ let idx=0,start=0
+ if(!s.watch)while(idx<list.length&&ms>=start+list[idx].sec*1000){start+=list[idx].sec*1000;idx++}
+ const done=idx===list.length
+ if(stage!==idx&&stage>=0&&running())signal()
+ stage=idx
+ if(done&&s.state!=='done'){s.state='done';s.ms=start;saveClock()}
+ const x=list[idx],left=done?0:s.watch?Math.floor(ms/1000):Math.ceil((start+x.sec*1000-ms)/1000)
+ $('digits').textContent=fmt(left)
+ $('digits').style.fontSize=left>=3600?'min(6.6vw,3.8dvh,38px)':''
+ $('dial').style.setProperty('--arc',(done?100:s.watch?ms%60000/600:(ms-start)/(x.sec*10))+'%')
+ const phase=done?'Geschafft':running()?'Läuft':s.state==='pause'?'Pausiert':'Bereit'
+ const label=phase+' · '+s.name+(list.length>1&&!done?' · '+(idx+1)+' / '+list.length:'')
+ if($('phase').textContent!==label)$('phase').textContent=label
+ $('taskTitle').textContent=done?'Zeit für einen Blick auf deine Zeichnung':x.name
+ $('taskTip').textContent=done?'Die Runde ist beendet.':x.tip||''
+ $('upcoming').textContent=list[idx+1]?'Danach · '+list[idx+1].name+' · '+duration(list[idx+1].sec):''
+ $('toggleClock').textContent=done?'Noch einmal':running()?'Pause':s.state==='pause'?'Fortsetzen':'Starten'
+ $('advance').hidden=done||idx===list.length-1
+ $('restart').hidden=done||s.state==='ready'
+ $('tab-studio').textContent=running()?'◷ '+fmt(left):'Timer'
+}
+function display(){
+ $('clock').hidden=!s;$('setup').hidden=!!s
+ if(s)tick();else $('tab-studio').textContent='Timer'
+}
+function openTimer(name,steps,watch=false){
+ if(s&&['pause','run'].includes(s.state)&&!confirm('Aktuelle Runde beenden und neue starten?'))return
+ enableSound();s={name,steps,watch,state:'run',ms:0,start:Date.now()};stage=-1
+ tab('studio');saveClock();display();window.scrollTo(0,0)
+}
+$('toggleClock').onclick=()=>{
+ tick()
+ if(running()){s.ms=elapsed();s.state='pause'}
+ else{if(s.state==='done'){s.ms=0;stage=-1}enableSound();s.start=Date.now();s.state='run'}
+ saveClock();tick()
+}
+$('restart').onclick=()=>{
+ if(!confirm('Diese Runde auf den Anfang zurücksetzen?'))return
+ s.ms=0;s.state='ready';stage=-1;saveClock();tick()
+}
+$('advance').onclick=()=>{
+ s.ms=sum(s.steps.slice(0,stage+1))*1000;s.start=Date.now();saveClock();tick()
+}
+function focusMode(on){
+ $('clock').classList.toggle('expanded',on)
+ $('focusMode').textContent=on?'Vollbild verlassen':'⛶ Vollbild'
+ if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})
+}
+$('focusMode').onclick=()=>{
+ const on=!$('clock').classList.contains('expanded');focusMode(on)
+ if(on&&$('clock').requestFullscreen)$('clock').requestFullscreen().catch(()=>{})
+}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)focusMode(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')focusMode(false)})
+$('endTimer').onclick=()=>{
+ if(['pause','run'].includes(s.state)&&!confirm('Diese Runde beenden?'))return
+ focusMode(false);s=null;saveClock();display()
+}
+$('chime').checked=data.timerPrefs.sound;$('awake').checked=data.timerPrefs.wake
+$('chime').onchange=()=>{data.timerPrefs.sound=$('chime').checked;enableSound();signal();persist()}
+$('awake').onchange=()=>{data.timerPrefs.wake=$('awake').checked;persist();wake()}
+document.addEventListener('visibilitychange',()=>{tick();wake()})
+window.addEventListener('pageshow',()=>{tick();wake()})
+setInterval(()=>{if(running())tick()},250)
+$('missionTimer').onclick=()=>{
+ const m=data.current
+ openTimer('Zeichenmission',[step(m.motif,m.time,[methods[m.method][0],challenges[m.challenge][0],media[m.medium]].join(' · '))])
+}
+$('routineTimer').onclick=()=>openTimer('Tagesroutine',routineTasks.map(([d,n,t])=>step(n,parseInt(d),t)))
+$('watch').onclick=()=>openTimer('Stoppuhr',[step('Freies Zeichnen',0)],true)
+function seconds(a,b){
+ return a.value!==''&&Number.isInteger(+a.value)&&+a.value>=0&&+a.value<=999&&Number.isInteger(+b.value)&&+b.value>=0&&+b.value<60?60*a.value+(+b.value):0
+}
+$('countdown').onclick=()=>{
+ const sec=seconds($('minutes'),$('seconds'))
+ if(!sec)return alert('Wähle mindestens eine Sekunde. Minuten 0 bis 999, Sekunden 0 bis 59.')
+ openTimer('Countdown',[{name:'Freies Zeichnen',sec}])
+}
+for(const p of presets){
+ const b=action(p.name,()=>openTimer(p.name,p.steps)),caption=document.createElement('small')
+ caption.textContent=duration(sum(p.steps))+' · '+p.steps.length+' Übungen';b.append(caption);$('presets').append(b)
+}
+$('presets').append(action('✦ Überraschung · 3 Übungen',()=>{
+ const pool=presets.flatMap(p=>p.steps),steps=[]
+ while(steps.length<3)steps.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0])
+ openTimer('Überraschung',steps)
+}))
+function library(){
+ $('mySeries').replaceChildren()
+ data.series.forEach((v,i)=>{
+ const r=document.createElement('div'),label=document.createElement('span')
+ r.className='row';label.textContent=v.name+' · '+duration(sum(v.steps))
+ r.append(label,action('Starten',()=>openTimer(v.name,v.steps)),action('Ändern',()=>editSeries(i)),action('Löschen',()=>{
+ if(confirm('„'+v.name+'“ löschen?')){data.series.splice(i,1);persist();library()}
+ }))
+ $('mySeries').append(r)
+ })
+}
+let editing
+function readSteps(){
+ return Array.from($('steps').children,row=>{
+ const [name,m,sec]=row.querySelectorAll('input')
+ return {name:name.value.trim(),sec:seconds(m,sec)}
+ })
+}
+function updateTotal(){$('total').textContent='Gesamtdauer · '+duration(sum(readSteps()))}
+function addStep(x={name:'',sec:120}){
+ const row=document.createElement('article')
+ row.innerHTML='<label>Übung<input required maxlength="100" placeholder="z. B. Schatten schraffieren"></label><div class="inputs"><label>Minuten<input type="number" inputmode="numeric" min="0" max="999" required></label><label>Sekunden<input type="number" inputmode="numeric" min="0" max="59" required></label></div>'
+ const [name,m,sec]=row.querySelectorAll('input')
+ name.value=x.name;m.value=Math.floor(x.sec/60);sec.value=x.sec%60
+ const bar=document.createElement('div');bar.className='tools'
+ for(const [label,fn] of [['Hoch',()=>row.previousElementSibling?.before(row)],['Runter',()=>row.nextElementSibling?.after(row)],['Entfernen',()=>{row.remove();updateTotal()}]]){
+ const b=action(label,fn);b.type='button';bar.append(b)
+ }
+ row.append(bar);$('steps').append(row);updateTotal()
+}
+function editSeries(i){
+ editing=i;const old=data.series[i]
+ $('seriesName').value=old?.name||'';$('steps').replaceChildren()
+ if(old)old.steps.forEach(addStep);else addStep()
+ $('seriesDialog').showModal()
+}
+$('addSeries').onclick=()=>editSeries(-1)
+$('dismiss').onclick=()=>$('seriesDialog').close()
+$('addStep').onclick=()=>{if($('steps').children.length<100)addStep();$('steps').lastElementChild.scrollIntoView({block:'nearest'})}
+$('steps').oninput=updateTotal
+$('seriesForm').onsubmit=e=>{
+ e.preventDefault();const v={name:$('seriesName').value.trim(),steps:readSteps()}
+ if(!validSeries(v))return alert('Gib der Serie und jeder Übung einen Namen. Jede Übung braucht mindestens eine Sekunde.')
+ if(editing<0)data.series.push(v);else data.series[editing]=v
+ persist();library();$('seriesDialog').close()
+}
+library();display();wake()
+if(s&&running())tab('studio')
+})()
 </script></body></html>

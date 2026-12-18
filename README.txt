@@ -1,6 +1,6 @@
-Artie 0.2.0 | Dein persönlicher Ideengenerator
+Artie 0.3.0 | Dein persönlicher Ideengenerator
 
-Update von 0.1.0
+Update von 0.2.0
 Entpacke das ZIP. Öffne atomality-lab/artie auf GitHub und wähle unter Code
 „Add file“ > „Upload files“. Ziehe den gesamten Inhalt einschließlich icons/
 in die Upload-Fläche. index.html bleibt direkt im Hauptverzeichnis.
@@ -37,3 +37,21 @@ Erste Schritte
 • Import ersetzt nach Bestätigung den lokalen Stand. Sichere ihn vorher.
   Es gibt keine automatische Synchronisierung. Bewahre persönliche
   Sicherungen privat auf. Sie gehören nicht ins öffentliche Repository.
+
+Neu in 0.3.0
+Timer > Countdown startet mit der eingetragenen Zeit. Die Stoppuhr zählt
+aufwärts. Über Mission und Routine kannst du direkt mit Aufgabe starten.
+Eigene Serien lassen sich unter Timer erstellen, umsortieren und speichern.
+Weiter überspringt den aktuellen Schritt. Die Routine-Häkchen setzt du selbst.
+Beenden führt zur Timer-Auswahl zurück. Gespeicherte Serien sind im Export
+enthalten. Eine laufende Sitzung bleibt nur lokal, auch beim Neuladen.
+Ein Import einer älteren Sicherung ersetzt auch neu angelegte Serien.
+
+Im Hintergrund berechnet Artie beim Zurückkehren die verstrichene Zeit
+aus der Geräteuhr. Töne können bei stummem Gerät oder im Hintergrund
+ausbleiben. Vollbild und Wachhalten hängen von Browser und Gerät ab.
+Ohne natives Vollbild wird eine vergrößerte Ansicht in der App verwendet.
+
+Kurztest: Erstelle zwei Übungen mit je 10 Sekunden. Pausiere während der
+ersten Übung, setze sie fort und prüfe den automatischen Wechsel. Öffne
+anschließend Artie erneut und kontrolliere, ob die Serie gespeichert ist.
